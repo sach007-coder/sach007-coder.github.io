@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sachin Kumar, backend developer</title>
+<meta name="description" content="Sachin Kumar is a computer science student who builds backends in Go, Python and PostgreSQL. Looking for a backend internship or freelance work.">
+<meta property="og:title" content="Sachin Kumar, backend developer">
+<meta property="og:description" content="Backends in Go, Python and PostgreSQL. Looking for a backend internship or freelance work.">
+<meta property="og:url" content="https://sach007-coder.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317382f'/%3E%3Cpath d='M8 12h16M8 20h16' stroke='%23dcebe2' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root { --paper: #fff; --mint: #dcebe2; --ink: #17382f; --soft: #48655b; --violet: #5636b8; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 1.125rem/1.55 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+a { color: var(--violet); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 7vw, 5rem); }
+h2 { font-size: 2rem; margin-bottom: 2rem; }
+h3 { font-size: 1.375rem; }
+p { max-width: 62ch; }
+ul { padding: 0; list-style: none; }
+
+header { background: var(--mint); }
+header .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem 4rem; align-items: center; padding-block: 5rem; }
+.intro p { font-size: 1.3rem; margin: 1.5rem 0; max-width: 32ch; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 500; }
+
+.slip { background: var(--paper); padding: 1.75rem; }
+.slip > p { margin: .5rem 0 1.25rem; color: var(--soft); font-size: 1rem; }
+.slip table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.slip th { text-align: left; font-weight: 400; }
+.slip td { text-align: right; }
+.slip th, .slip td { padding: .35rem 0; }
+.slip tfoot th, .slip tfoot td { border-top: 2px solid var(--ink); font-weight: 700; }
+.buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+button { font: inherit; font-weight: 700; padding: .6rem 1.4rem; border: 2px solid var(--violet); background: var(--violet); color: #fff; cursor: pointer; }
+button:active { transform: translateY(2px); }
+#reset { background: none; color: var(--violet); }
+.slip #status { min-height: 3.1em; margin: 1rem 0 0; color: var(--ink); }
+
+section { padding-top: 5rem; }
+.row { display: grid; grid-template-columns: 1fr 2fr; gap: .5rem 3rem; padding-bottom: 2.5rem; }
+.row p + p { margin-top: .75rem; }
+.stack { color: var(--soft); font-size: 1rem; margin-top: .4rem; }
+.certs { columns: 2; column-gap: 3rem; }
+.certs li { break-inside: avoid; padding-bottom: .6rem; }
+footer { background: var(--ink); color: #fff; margin-top: 4rem; }
+footer .wrap { padding-block: 4rem; }
+footer h2 { margin-bottom: 1rem; }
+footer a { color: var(--mint); }
+footer .links { margin-top: 1.5rem; }
+footer :focus-visible { outline-color: var(--mint); }
+@media (max-width: 48rem) {
+  header .wrap { grid-template-columns: 1fr; padding-block: 3rem; }
+  .row { grid-template-columns: 1fr; }
+  .certs { columns: 1; }
+  section { padding-top: 3.5rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="intro">
+      <h1>Sachin Kumar</h1>
+      <p>I build backends in Go, Python and PostgreSQL. I'm a computer science student looking for a backend internship or freelance work.</p>
+      <nav class="links" aria-label="Contact and profiles">
+        <a href="mailto:sachin.ag2010@gmail.com">Email me</a>
+        <a href="https://github.com/sach007-coder">GitHub</a>
+        <a href="https://www.linkedin.com/in/sachin-kumar-21b3303a1/">LinkedIn</a>
+      </nav>
+    </div>
+    <div class="slip">
+      <h2 style="font-size:1.375rem;margin:0">Try to pay twice</h2>
+      <p>Click Pay as many times as you like. This small demo shows how my payment project, Tessera, handles retries.</p>
+      <table>
+        <tbody>
+          <tr><th scope="row">Customer</th><td id="customer">₹0</td></tr>
+          <tr><th scope="row">Shop</th><td id="shop">₹0</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Books add up to</th><td>₹0</td></tr></tfoot>
+      </table>
+      <div class="buttons">
+        <button id="pay" type="button">Pay ₹500</button>
+        <button id="reset" type="button">Start over</button>
+      </div>
+      <p id="status" role="status">No payment yet.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Projects</h2>
+    <article class="row">
+      <div><h3>Tessera</h3><p class="stack">Go, PostgreSQL, Kafka, Redis, Docker</p></div>
+      <div>
+        <p>A Stripe-like payment platform with 29 REST endpoints. Its double-entry ledger matched the simulated bank across more than 500,000 load-test payments, with none lost or duplicated.</p>
+        <p>I killed its processes at 20 different failure points, and the books were correct after every restart.</p>
+      </div>
+    </article>
+    <article class="row">
+      <div><h3>URL shortener with analytics</h3><p class="stack">Python, FastAPI, PostgreSQL, Redis, Docker, k6</p></div>
+      <div>
+        <p>Short links that redirect from a Redis cache and log clicks in the background, so visitors never wait on analytics. I load-tested redirects at 1,000 requests per second.</p>
+        <p><a href="https://github.com/sach007-coder/url-shortener">URL shortener on GitHub</a></p>
+      </div>
+    </article>
+    <article class="row">
+      <div><h3>ReelingIt</h3><p class="stack">Go, JavaScript, PostgreSQL, Docker</p></div>
+      <div>
+        <p>A movie discovery app with 4,797 movies, built without a framework. You can sign in with a password or a passkey.</p>
+        <p><a href="https://github.com/sach007-coder/reelingit-streaming-go">ReelingIt on GitHub</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>Experience and education</h2>
+    <article class="row">
+      <div><h3>Data analytics intern</h3><p class="stack">Euphoria GenX, March to June 2026</p></div>
+      <div>
+        <p>Analysed 8,807 Netflix titles and nine years of World Happiness Report data with pandas and Matplotlib.</p>
+        <p><a href="https://github.com/sach007-coder/Netflix-Movies-TV-Shows-Dashboard">Netflix analysis</a>, <a href="https://github.com/sach007-coder/World-Happiness-Report-Exploration-2015-2023-">happiness analysis</a> and <a href="https://drive.google.com/file/d/1hdeR4aBLGAKs6fzuPSGxeb8vWhk9_Bja/view">internship certificate</a></p>
+      </div>
+    </article>
+    <article class="row">
+      <div><h3>B.Tech in Computer Science</h3><p class="stack">2024 to 2028</p></div>
+      <p>Arka Jain University, Jamshedpur</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="row"><h3>Languages</h3><p>Go, Python, Java, SQL, HTML, CSS</p></div>
+    <div class="row"><h3>Backend</h3><p>REST APIs, FastAPI, Go net/http, JWT, Kafka, PostgreSQL, Redis</p></div>
+    <div class="row"><h3>Tools and data</h3><p>Git, Docker, k6, pandas, NumPy, Matplotlib, Jupyter</p></div>
+  </section>
+
+  <section>
+    <h2>Certificates</h2>
+    <ul class="certs">
+      <li><a href="https://drive.google.com/file/d/1w1GcFr3WFHEvuubg8TRyZ6PWFHmP9CcU/view">Backend System Design</a></li>
+      <li><a href="https://drive.google.com/file/d/1ZD8sj3w03C56qy6qlqC4bwXoEmGojIuT/view">Introduction to Backend Architectures</a></li>
+      <li><a href="https://drive.google.com/file/d/1Xqp_cW4fddFBm-HAl1KW3aTIx5cOIyc4/view">Build Go Apps That Scale on AWS</a></li>
+      <li><a href="https://drive.google.com/file/d/1VgziRqOWkExhfpPgUOAxQUyyHtysvVyy/view">Go &amp; Vanilla JS: Fullstack Without Frameworks</a></li>
+      <li><a href="https://drive.google.com/file/d/1LXLk6TGzyJiiRZRkwSE7GBXjOBbgbY0Y/view">API Design in Node.js, v5</a></li>
+      <li><a href="https://drive.google.com/file/d/1QpMdwz4s78o9sK_O7F2eQXC1AI9Dn9vc/view">Web Authentication APIs</a></li>
+      <li><a href="https://drive.google.com/file/d/1g_LYfCOZ3vSHg-EC0TEKKDoe1rmhZhIw/view">Python Fundamentals</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Have a backend role or project?</h2>
+    <p>I work remotely or hybrid from Jamshedpur, and can visit Bengaluru occasionally.</p>
+    <div class="links">
+      <a href="mailto:sachin.ag2010@gmail.com">sachin.ag2010@gmail.com</a>
+      <a href="https://www.linkedin.com/in/sachin-kumar-21b3303a1/">LinkedIn</a>
+      <a href="https://github.com/sach007-coder">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let clicks = 0;
+function show() {
+  $("customer").textContent = clicks ? "−₹500" : "₹0";
+  $("shop").textContent = clicks ? "+₹500" : "₹0";
+  $("status").textContent =
+    clicks === 0 ? "No payment yet." :
+    clicks === 1 ? "Paid ₹500. Now click Pay again." :
+    `You clicked ${clicks} times and paid once. Each retry carries the same key, so it returns the first payment.`;
+}
+$("pay").onclick = () => { clicks++; show(); };
+$("reset").onclick = () => { clicks = 0; show(); };
+</script>
+</body>
+</html>
